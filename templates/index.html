@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LifeBridge Dashboard</title>
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <img class="brand-logo" src="/static/assets/logo.png" alt="LifeBridge" />
+          <div>
+            <span class="brand-name">LifeBridge</span>
+            <span class="brand-sub">Health monitoring</span>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+          <a class="nav-item is-active" href="/">Dashboard</a>
+          <a class="nav-item" href="/status">Status</a>
+          <a class="nav-item" href="/alerts">Alerts</a>
+          <a class="nav-item" href="/activity">Activity</a>
+          <a class="nav-item" href="/config">Configuration</a>
+        </nav>
+      </aside>
+
+      <main class="app-main">
+        <header class="app-header">
+          <div>
+            <h1>Dashboard</h1>
+            <p class="subtitle">Real-time fall detection overview</p>
+          </div>
+          <div class="header-actions">
+            <button id="authBtn" class="btn btn-outline" type="button">Login</button>
+            <button id="exportLogsBtn" class="btn btn-outline" type="button">Export Logs</button>
+          </div>
+        </header>
+
+        <section class="grid">
+      <section class="card" id="statusCard">
+        <div class="card-header">
+          <h2>Status</h2>
+          <span id="statusBadge" class="badge">Idle</span>
+        </div>
+        <div class="status-body">
+          <div class="status-row">
+            <span>System</span>
+            <strong id="systemState">Idle</strong>
+          </div>
+          <div class="status-row">
+            <span>Last update</span>
+            <strong id="lastUpdate">—</strong>
+          </div>
+          <div class="status-row">
+            <span>Confidence</span>
+            <strong id="confidence">0.0</strong>
+          </div>
+          <div class="status-row">
+            <span>Paused</span>
+            <strong id="paused">No</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="configCard">
+        <div class="card-header">
+          <h2>Fall Measurements</h2>
+        </div>
+        <div class="status-body">
+          <div class="status-row">
+            <span>Alert threshold</span>
+            <strong id="configAlertThreshold">0.0</strong>
+          </div>
+          <div class="status-row">
+            <span>High severity</span>
+            <strong id="configHighSeverity">0.0</strong>
+          </div>
+          <div class="status-row">
+            <span>Fall probability</span>
+            <strong id="configFallProbability">0.0</strong>
+          </div>
+          <div class="status-row">
+            <span>Device ID</span>
+            <strong id="configDeviceId">—</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="alertsCard">
+        <div class="card-header">
+          <h2>Active Alerts</h2>
+        </div>
+        <div id="alertsList" class="list"><span class='muted'>No active alerts</span></div>
+      </section>
+
+      <section class="card" id="activityCard">
+        <div class="card-header">
+          <div>
+            <h2>Recent Activity</h2>
+          </div>
+        </div>
+        <div class="activity-preview" id="activityPreview">
+          <span class="muted">No recent activity</span>
+        </div>
+        <button id="activityExpandBtn" class="activity-expand-btn" type="button" aria-label="Expand activity">
+          <span class="activity-expand-icon">▾</span>
+        </button>
+        <details class="activity-collapsible" id="activityDetails">
+          <summary class="activity-summary"></summary>
+          <div class="activity-strip" id="activityStrip"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Type</th>
+                  <th>State</th>
+                  <th>Confidence</th>
+                </tr>
+              </thead>
+              <tbody id="activityTable">
+                <tr>
+                  <td colspan="4" class="muted">No recent activity</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+        </section>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <span>LifeBridge Backend UI</span>
+      <span id="autoRefresh" class="muted">Auto-refresh: every 5s</span>
+    </footer>
+    <div class="simulate-fab" aria-label="Simulate controls">
+      <div class="simulate-fab-title">Simulate:</div>
+      <div class="simulate-fab-buttons">
+        <button id="simulateWalkBtn" class="simulate-fab-btn" type="button" aria-label="Simulate walk">
+          <img src="/static/assets/walking_icon.png" alt="Walk" />
+        </button>
+        <button id="simulateFallBtn" class="simulate-fab-btn" type="button" aria-label="Simulate fall">
+          <img src="/static/assets/fall_icon.png" alt="Fall" />
+        </button>
+      </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LifeBridge Login</title>
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body class="auth-page">
+    <main class="auth-shell">
+      <div class="auth-card">
+        <div class="auth-brand">
+          <img class="brand-logo" src="/static/assets/logo.png" alt="LifeBridge" />
+          <div>
+            <h1>LifeBridge</h1>
+            <p class="subtitle">Secure access portal</p>
+          </div>
+        </div>
+        <div class="auth-tabs">
+          <button class="auth-tab is-active" type="button" data-target="loginForm">Sign in</button>
+          <button class="auth-tab" type="button" data-target="registerForm">Register</button>
+        </div>
+        <form id="loginForm" class="auth-form">
+          <label>
+            Username
+            <input type="text" name="username" required />
+          </label>
+          <label>
+            Password
+            <input type="password" name="password" required />
+          </label>
+          <button class="btn" type="submit">Sign in</button>
+          <p id="loginStatus" class="muted"></p>
+        </form>
+        <form id="registerForm" class="auth-form is-hidden">
+          <label>
+            Username
+            <input type="text" name="username" required />
+          </label>
+          <label>
+            Password
+            <input type="password" name="password" required />
+          </label>
+          <button class="btn" type="submit">Create account</button>
+          <p id="registerStatus" class="muted"></p>
+        </form>
+        <p class="auth-foot">Accounts are stored locally in this demo instance.</p>
+      </div>
+    </main>
+    <script src="/static/login.js"></script>
+  </body>
+</html>
